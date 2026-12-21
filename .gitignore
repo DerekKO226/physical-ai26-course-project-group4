@@ -43,5 +43,5 @@ stores/*
 private_tasks/*
 !private_tasks/.gitkeep
 
-# Project website build output (make site-build)
+# Project page build output (make site-build)
 site/
