@@ -276,7 +276,7 @@ m1360 shortens episodes without new demonstrations and without changes to the mo
 
 fix19 fixed every known failure, but on new scenes it was not better (3 vs. 1 discordant scenes, McNemar p = 0.62), and in the targeted condition it lost two scenes that m1360 solved. The replay scenes were used to choose the extra data, so only the fresh scenes measure generalisation. m1360 was therefore kept.
 
-3. **Public evaluation.** Each model was submitted once to the course's public evaluation (50 episodes). avg003, mean678 and m1360 all succeeded in 50/50, with reported total runtimes of 1 h 39 min, 1 h 36 min and 1 h 14 min; m1360 is 22.9% faster than mean678.
+3. **Public evaluation.** Each model was submitted once to the course's public evaluation (50 episodes). avg003, mean678 and m1360 all succeeded in 50/50, with reported total runtimes of 1 h 39 min, 1 h 36 min and 1 h 14 min; m1360 is 22.9% faster than mean678. The reported runtime also includes simulator and system costs, and server load was not controlled, so this difference cannot be attributed entirely to faster motions; the controlled comparison is the 10.2% shorter median simulated completion time in Table 7 (29.53 s → 26.52 s).
  <!-- The local tests used the simulator code of the pinned `ACT-Eric` revision `94cb8b1`, before course fix #4 (as in Appendix A.5). -->
 
 ## 5. Discussion *(Entry Level)*
@@ -332,11 +332,12 @@ ACT was selected: it is the only family that reached 100% on the corrected simul
 | ACT experiment | Dataset | Checkpoint | Code and full log |
 |---|---|---|---|
 | **act_v6** (Eric; main pipeline of this report) | https://huggingface.co/datasets/Eric-Hong/toyblocks-collection-act-v6 (rev `288aa9f`) | https://huggingface.co/Eric-Hong/act-toyblocks-entry (rev `16a9bad`) | https://github.com/DerekKO226/physical-ai26-course-project/tree/ACT-Eric |
-| **avg003** (Jackson) | not published | https://huggingface.co/Mumi5487/toy-blocks-act-avg003 (rev `6461bed`) | https://github.com/DerekKO226/physical-ai26-course-project/tree/ACT-Jackson |
+| **avg003** (Jackson) | https://huggingface.co/datasets/Mumi5487/toy-blocks-act-200 (200 eps, rev `b2ec641`) | https://huggingface.co/Mumi5487/toy-blocks-act-avg003 (rev `6461bed`) | https://github.com/DerekKO226/physical-ai26-course-project/tree/ACT-Jackson |
+| **m1360** (Jackson; speed-up, Section 4.3) | https://huggingface.co/datasets/Mumi5487/toy-blocks-act-229 (229 eps, rev `6eb13f4`) | https://huggingface.co/Mumi5487/toy-blocks-act-m1360 (rev `0bba18a`, the files of public submission #43) | https://github.com/DerekKO226/physical-ai26-course-project/tree/ACT-Jackson-m1360 |
 | v2b (李安之) | https://huggingface.co/datasets/ashleeeeeyyyyy/toy-blocks-v2 | https://huggingface.co/ashleeeeeyyyyy/toy-act-v2b (rev `a111eef`) | https://github.com/DerekKO226/physical-ai26-course-project/tree/toy-blocks-v2 |
 
 - **Paired evaluation:** logs, evaluation files and analysis scripts are on branch `eval/act-toy-blocks-comparison`, under `evaluations/act_toy_blocks/`.
-- **ACT m1360 (speed-up, Section 4.3):** training, averaging and evaluation scripts, per-episode results (`episodes.csv`) and `verify.py` are on branch `ACT-Jackson-m1360`, under `experiments/act/speed/`;
+- **ACT m1360 (speed-up, Section 4.3):** training, averaging and evaluation scripts, per-episode results (`episodes.csv`) and `verify.py` are on branch `ACT-Jackson-m1360`, under `experiments/act/speed/`. The 229-episode dataset already contains the 200 episodes of the 200-episode dataset, so the two must not be concatenated; the 1.36× target sampling is applied only at training time, and the stored data keep the original timing.
 - **Other policy families:**
   - SmolVLA v7: https://huggingface.co/daniel1688/smolvla-toyblocks-v7 (branch `smolVLA`).
   - GR00T N1.5: https://huggingface.co/freddyhh/groot-n1.5-toyblocks (rev `a91e81b`), branch `groot-toy-blocks`, full report `experiments/groot_toy_blocks/RESULTS.md`.
