@@ -1,0 +1,310 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Toy Blocks Collection</title>
+<meta name="description" content="TAICA 2026 Physical AI course project, Group 4. An Action Chunking Transformer trained on 198 scripted Isaac Lab demonstrations picks three blocks into a box: 0/50 to 50/50 in six evaluation-feedback iterations, 250/250 on the corrected simulator.">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect x='3' y='17' width='12' height='12' rx='2' fill='%2322a35a'/><rect x='17' y='17' width='12' height='12' rx='2' fill='%232f6fd6'/><path d='M16 3l7 12H9z' fill='%23d64545'/></svg>">
+<link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body>
+
+<header class="hero" id="top" data-section="Top">
+  <div class="wrap hero-row">
+    <div>
+      <h1>Toy Blocks Collection</h1>
+      <p class="kicker">Collect all scattered blocks and place them into a designated basket.</p>
+    </div>
+    <nav class="links" aria-label="Project links">
+      <a href="https://github.com/DerekKO226/physical-ai26-course-project-group4/blob/main/report/entry_level_report.md"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M6 2h9l5 5v15H6z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M9 12h8M9 16h8M14 2v6h6" fill="none" stroke="currentColor" stroke-width="2"/></svg>Report</a>
+      <a href="https://github.com/DerekKO226/physical-ai26-course-project-group4"><svg aria-hidden="true" viewBox="0 0 24 24"><path fill="currentColor" d="M12 .5a11.5 11.5 0 0 0-3.64 22.41c.58.1.79-.25.79-.56v-2c-3.2.7-3.88-1.37-3.88-1.37-.53-1.34-1.29-1.7-1.29-1.7-1.05-.72.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.71 1.26 3.37.96.1-.75.4-1.26.73-1.55-2.55-.29-5.24-1.28-5.24-5.69 0-1.26.45-2.28 1.19-3.09-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.17 1.18a11 11 0 0 1 5.77 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.11 3.05.74.81 1.19 1.83 1.19 3.09 0 4.42-2.69 5.39-5.26 5.68.41.36.78 1.06.78 2.14v3.17c0 .31.21.67.8.56A11.5 11.5 0 0 0 12 .5z"/></svg>Code</a>
+      <a href="https://huggingface.co/datasets/Eric-Hong/toyblocks-collection-act-v6"><svg aria-hidden="true" viewBox="0 0 24 24"><ellipse cx="12" cy="5" rx="8" ry="3" fill="none" stroke="currentColor" stroke-width="2"/><path d="M4 5v14c0 1.7 3.6 3 8 3s8-1.3 8-3V5M4 12c0 1.7 3.6 3 8 3s8-1.3 8-3" fill="none" stroke="currentColor" stroke-width="2"/></svg>Data</a>
+      <a href="https://huggingface.co/Eric-Hong/act-toyblocks-entry"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 2l9 5v10l-9 5-9-5V7z M3 7l9 5 9-5M12 12v10" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg>Model</a>
+    </nav>
+  </div>
+  <div class="wrap">
+    <p class="authors">葛岱岩, 陳柏夆, 簡惟捷, 李安之, 陳昱綾, 黃銘宇, 向子聰</p>
+    <p class="affil">TAICA 2026 Physical AI course project &middot; Group 4</p>
+  </div>
+</header>
+
+<main>
+
+<section id="rollouts" data-section="Rollouts">
+  <div class="wrap">
+    <div class="player">
+      <video id="player" controls muted loop playsinline preload="metadata"
+             poster="assets/videos/act_v6_seed42_ep001_poster.jpg"
+             src="assets/videos/act_v6_seed42_ep001.mp4"></video>
+      <span class="tag left">Wrist camera</span>
+      <span class="tag right">Front camera</span>
+    </div>
+    <div class="thumbs" role="group" aria-label="Choose an episode">
+      <button class="thumb" data-ep="000" data-caption="Episode 0: all three blocks in the box at 36.8 s.">
+        <img src="assets/videos/act_v6_seed42_ep000_poster.jpg" alt=""><span>Episode 0 &middot; 36.8 s</span>
+      </button>
+      <button class="thumb active" data-ep="001" data-caption="Episode 1: the bridge, the cylinder and the triangle enter the box at 11.9 s, 24.5 s and 37.1 s.">
+        <img src="assets/videos/act_v6_seed42_ep001_poster.jpg" alt=""><span>Episode 1 &middot; 37.1 s</span>
+      </button>
+      <button class="thumb" data-ep="002" data-caption="Episode 2: all three blocks in the box at 37.0 s.">
+        <img src="assets/videos/act_v6_seed42_ep002_poster.jpg" alt=""><span>Episode 2 &middot; 37.0 s</span>
+      </button>
+    </div>
+    <p class="caption" id="player-caption">Episode 1: the bridge, the cylinder and the triangle enter the box at 11.9 s, 24.5 s and 37.1 s.</p>
+    <p class="caption">Three consecutive episodes of the final act_v6 policy (temporal ensembling) on the official evaluation file, seed 42, corrected simulator. All three succeed.</p>
+  </div>
+</section>
+
+<section id="about" data-section="About">
+  <div class="wrap">
+    <h2><a href="#about">About</a></h2>
+    <p class="lead">A simulated Franka Panda arm must pick up a <span class="blk g">green bridge</span>, a <span class="blk b">blue cylinder</span> and a <span class="blk r">red triangle</span> and put all three into a storage box within 60&nbsp;s. Block positions (&plusmn;3&nbsp;cm), lighting (2500&ndash;8000, 3000&ndash;6500&nbsp;K) and the wording of the instruction change on every reset.</p>
+    <p class="lead">We trained an <strong>Action Chunking Transformer (ACT)</strong> on <strong>198 scripted demonstrations</strong> recorded in Isaac Lab. Over six rounds of evaluation feedback, each changing one factor of the data or of the inference setting, success rose from <strong>0/50 to 50/50</strong>. On the corrected course simulator, our two best checkpoints each succeed in <strong>250/250</strong> paired episodes.</p>
+
+    <div class="stats">
+      <div><b>0 &rarr; 50</b><span>successes out of 50 over six iterations</span></div>
+      <div><b>250/250</b><span>paired episodes, act_v6 and avg003 each</span></div>
+      <div><b>198</b><span>state-machine demonstrations in the final dataset</span></div>
+      <div><b>37.0 s</b><span>median completion time, out of a 60 s limit</span></div>
+    </div>
+  </div>
+</section>
+
+<section id="setup" data-section="Setup">
+  <div class="wrap">
+    <h2><a href="#setup">Record where you evaluate</a></h2>
+    <p>The course's default recording area is not the evaluation area: the green block's default centre sits about 20&nbsp;cm from where it is tested, and the default lighting covers only a corner of the evaluated range. We moved the recording centres onto the evaluation centres, kept a wider &plusmn;5&nbsp;cm range to hedge against the private test set, and sampled the full evaluation lighting.</p>
+    <figure>
+      <img class="narrow tall" src="figures/fig_ranges.png" alt="Placement ranges of the three blocks: course default recording area, our recording area and the official evaluation area, with the start positions of all demonstrations and evaluation episodes." loading="lazy">
+      <figcaption>Dotted: course default recording area. Dashed: our recording area (evaluation centre &plusmn;5&nbsp;cm). Shaded: official evaluation area (&plusmn;3&nbsp;cm). Dots: block positions in the 198 demonstrations. &times;: the 150 official evaluation episodes.</figcaption>
+    </figure>
+
+    <div class="cols">
+      <div>
+        <h3>Demonstrations</h3>
+        <p>All demonstrations come from the provided scripted state machine with the LeRobot recorder. We changed the state machine through command-line constants, each change motivated by a measured failure:</p>
+        <ul>
+          <li><strong>Green grasp yaw &rarr; &pi;/2.</strong> The original yaw pushed the bridge away; the expert went from 20/32 to 32/32.</li>
+          <li><strong>Align, then descend, with perturbation.</strong> Up to 3&nbsp;cm offsets, corrected on the way down, so the policy sees how to recover (DART-style).</li>
+          <li><strong>No idle segments.</strong> Pauses in the demonstrations became stalls in the policy.</li>
+          <li><strong>Green grasp &minus;0.6&nbsp;cm in x.</strong> The grasp tolerates &minus;x errors but not +x errors.</li>
+        </ul>
+      </div>
+      <div>
+        <h3>Policy</h3>
+        <p>LeRobot ACT (51.6&nbsp;M parameters, 34.2&nbsp;M at inference): ResNet-18 features of the front and wrist cameras and the 9-D joint state go into a Transformer encoder&ndash;decoder that predicts 100 future joint targets (1.67&nbsp;s at 60&nbsp;Hz). Trained from scratch for 200k steps, batch 8, on one RTX 5070 Ti (&asymp;&nbsp;7.2&nbsp;h).</p>
+        <p>We changed the <strong>inference mode</strong>, not the architecture: instead of executing all 100 actions open loop, the policy is queried every step and overlapping predictions are averaged (<strong>temporal ensembling</strong>, k&nbsp;=&nbsp;0.01).</p>
+      </div>
+    </div>
+    <figure>
+      <img src="figures/fig_dataset_frames.png" alt="Frames of one recorded demonstration from the front and wrist cameras." loading="lazy">
+      <figcaption>Episode 0 of the v6 dataset, front and wrist cameras.</figcaption>
+    </figure>
+  </div>
+</section>
+
+<section id="iterations" data-section="Iterations">
+  <div class="wrap">
+    <h2><a href="#iterations">Six rounds of evaluation feedback</a></h2>
+    <p>Each version changed one factor, chosen from the failures of the previous round. Select a version to see what failed and what we changed. Seed 42, 50 episodes each, before course fix #4.</p>
+
+    <div class="iter" id="iter">
+      <div class="iter-tabs" role="tablist" aria-label="Dataset versions"></div>
+      <div class="iter-body">
+        <div class="iter-text">
+          <p class="iter-label">Change</p>
+          <p class="iter-change"></p>
+          <p class="iter-label">Why</p>
+          <p class="iter-why"></p>
+        </div>
+        <div class="iter-bars" aria-live="polite"></div>
+      </div>
+    </div>
+    <p class="caption">Bars: successes out of 50 for each inference mode. Grey: execute all 100 actions open loop. Light blue: re-plan every 50 steps. Dark blue: temporal ensembling. A 50-episode rate has a 95% confidence interval of about &plusmn;13 points.</p>
+  </div>
+</section>
+
+<section id="data" data-section="Data check">
+  <div class="wrap">
+    <h2><a href="#data">The loss cannot tell; the coverage check can</a></h2>
+    <div class="cols">
+      <figure>
+        <img src="figures/fig_loss_v0_v1_v6.png" alt="Training loss curves of act_v0, act_v1 and act_v6, all converging to about 0.027." loading="lazy">
+        <figcaption>v0, v1 and v6 converge to the same training loss (0.026, 0.029, 0.027), yet succeed in 0/50, 5/50 and 50/50.</figcaption>
+      </figure>
+      <ul class="notes">
+      <li><strong>The verifier found v0's problem before training:</strong> 0 of 12 position cells covered, and the comparison report listed where the failed rollouts started.</li>
+      <li><strong>Coverage is necessary, not sufficient:</strong> v1 met both specs and still succeeded in only 5/50. The rest was a behaviour problem, fixed by inference mode and demonstration design.</li>
+      <li><strong>Centimetre gaps did not matter for v6:</strong> 121 of 150 official runs start in an uncovered 1&nbsp;cm cell, and all of them succeed.</li>
+      </ul>
+    </div>
+    <figure>
+      <img src="figures/fig_coverage_v0_v1_v6.png" alt="Coverage heatmaps of block positions and lighting for v0, v1 and v6." loading="lazy">
+      <figcaption>Coverage of the evaluation area by the repository's ontology verifier (rows: v0, v1, v6; columns: the three blocks and lighting). Pink: below the requirement. v0 has no demonstration inside the evaluation area; from v1 on, every cell is met.</figcaption>
+    </figure>
+  </div>
+</section>
+
+<section id="results" data-section="Results">
+  <div class="wrap">
+    <h2><a href="#results">Final results</a></h2>
+    <p>After course fix #4 we re-evaluated the group's three ACT checkpoints on <code>main</code> <code>60e3e6e</code>. For every seed, all three faced identical block positions, lighting and instructions, so the comparison is paired.</p>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>Checkpoint</th><th>Official eval (&plusmn;3&nbsp;cm)</th><th>Harder eval (&plusmn;5&nbsp;cm)</th><th>Total</th><th>Wilson 95% CI</th></tr></thead>
+        <tbody>
+          <tr class="best"><td><strong>act_v6</strong> <span class="muted">k&nbsp;=&nbsp;0.01</span></td><td>150/150</td><td>100/100</td><td><strong>250/250</strong></td><td>98.5&ndash;100%</td></tr>
+          <tr class="best"><td><strong>avg003</strong> <span class="muted">checkpoint average, k&nbsp;=&nbsp;0.003</span></td><td>150/150</td><td>100/100</td><td><strong>250/250</strong></td><td>98.5&ndash;100%</td></tr>
+          <tr><td>v2b <span class="muted">100-step open loop</span></td><td>119/150</td><td>69/100</td><td>188/250</td><td>69.5&ndash;80.1%</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <figure>
+      <img class="narrow" src="figures/fig_final_seeds.png" alt="Successes per seed for act_v6, avg003 and v2b on three official and two harder evaluation seeds." loading="lazy">
+      <figcaption>Successes per seed. act_v6 and avg003 never disagree, and their completion times differ by a median of 0.07&nbsp;s (sign test p&nbsp;=&nbsp;0.16): we report them as tied.</figcaption>
+    </figure>
+
+    <h3>Why v2b fails, and how to fix it without retraining</h3>
+    <p>v2b's failures depend on one scene factor: how far the green block is from the robot (AUC 0.84 on the harder evaluation); lighting and spacing show no relation. Changing only its inference mode to temporal ensembling, with the same weights and the same 100 scenes, raises it from 69/100 to <strong>88/100</strong> and cuts the far-green failures from 22/29 to 3/29 (McNemar p&nbsp;=&nbsp;0.0019).</p>
+    <div class="cols">
+      <figure>
+        <img src="figures/fig_v2b_green_y.png" alt="v2b failure rate rising with the green block's y offset." loading="lazy">
+        <figcaption>v2b failure rate against the green block's y offset (250 episodes).</figcaption>
+      </figure>
+      <figure>
+        <img src="figures/fig_v2b_te_green_y.png" alt="v2b failure rate by green block offset, open loop versus temporal ensembling." loading="lazy">
+        <figcaption>Same weights, same 100 scenes: open loop vs. temporal ensembling.</figcaption>
+      </figure>
+    </div>
+  </div>
+</section>
+
+<section id="speed" data-section="Speed">
+  <div class="wrap">
+    <h2><a href="#speed">Faster without new data: time-compressed targets</a></h2>
+    <p>Our checkpoints finish in 35&ndash;37&nbsp;s because they reproduce the scripted expert's fixed schedule. <strong>m1360</strong> shortens episodes without new demonstrations and without changing the model, the inference mode or the simulator: only the action targets used in fine-tuning change. For the k-th of the 100 predicted actions, the target is the expert action at t&nbsp;+&nbsp;&lfloor;1.36&middot;k&nbsp;+&nbsp;0.5&rfloor; instead of t&nbsp;+&nbsp;k, so one chunk covers 135 frames of the demonstration. It was fine-tuned for 8k more steps from the v6 200k state and exported as the average of the 206k, 207k and 208k checkpoints.</p>
+
+    <div class="cols">
+      <div>
+        <h3>Choosing the rate</h3>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>Rate</th><th>Within &plusmn;5&nbsp;cm</th><th>&plusmn;6.5&nbsp;cm</th><th>Median time</th></tr></thead>
+            <tbody>
+              <tr><td>1.00 <span class="muted">edges</span></td><td>80/80</td><td>20/20</td><td>34.50&nbsp;s</td></tr>
+              <tr><td>1.20 <span class="muted">mean678</span></td><td>80/80</td><td>19/20</td><td>29.53&nbsp;s</td></tr>
+              <tr class="best"><td><strong>1.36</strong> <span class="muted">m1360</span></td><td><strong>80/80</strong></td><td><strong>19/20</strong></td><td><strong>26.52&nbsp;s</strong></td></tr>
+              <tr><td>1.55 <span class="muted">exploratory</span></td><td>8/8</td><td>3/4</td><td class="muted">&ndash;</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="caption">Blind test on paired scenes: 25 new seeds, four conditions within &plusmn;5&nbsp;cm (including dim light) and a &plusmn;6.5&nbsp;cm stress test. At 1.55 the stress test started to fail.</p>
+      </div>
+      <div>
+        <h3>Course public evaluation</h3>
+        <p>Each model was submitted once (50 episodes). All three succeeded in 50/50; m1360 finished 22.9% faster than mean678.</p>
+        <div class="runtime">
+          <div class="bar-row"><span>avg003</span><div class="bar-track"><div class="bar-fill" style="width:100%;background:var(--grey-bar)"></div></div><span class="bar-val">1 h 39 min</span></div>
+          <div class="bar-row"><span>mean678 <span class="muted">1.20</span></span><div class="bar-track"><div class="bar-fill" style="width:97%;background:var(--accent-2)"></div></div><span class="bar-val">1 h 36 min</span></div>
+          <div class="bar-row"><span><strong>m1360</strong> <span class="muted">1.36</span></span><div class="bar-track"><div class="bar-fill" style="width:74.7%;background:var(--accent)"></div></div><span class="bar-val">1 h 14 min</span></div>
+        </div>
+        <p class="caption">Total runtime reported by the course for 50 episodes; every model succeeded in 50/50.</p>
+      </div>
+    </div>
+    <ul class="notes">
+      <li><strong>Faster in every scene:</strong> m1360 beats mean678 in all 98 scenes where both succeed, by a median of 3.00&nbsp;s, and the uncompressed model in all 99 paired successes, by a median of 8.00&nbsp;s.</li>
+      <li><strong>More targeted data did not generalise:</strong> adding 36 demonstrations around m1360's known failures (fix19) fixed all of them, but scored 117/120 on fresh scenes against m1360's 119/120. We kept m1360.</li>
+    </ul>
+    <p class="caption">Local tests ran on the simulator before course fix #4. Code, per-episode results and a verification script are on branch <code>ACT-Jackson-m1360</code>.</p>
+  </div>
+</section>
+
+<section id="families" data-section="Families">
+  <div class="wrap">
+    <h2><a href="#families">Policy families we tried</a></h2>
+    <p>The group split by policy family; every line used the provided state machine with the recording area moved onto the evaluation area. ACT is the only family that reached 100% on the corrected simulator.</p>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>Family</th><th>Data</th><th>Key settings</th><th>Success</th></tr></thead>
+        <tbody>
+          <tr class="best"><td><strong>ACT</strong> (act_v6 / avg003)</td><td>198 / 200 demonstrations</td><td>200k steps, temporal ensembling</td><td><strong>250/250 each</strong></td></tr>
+          <tr><td>ACT (v2b)</td><td>175 demonstrations</td><td>60k steps, 100-step open loop</td><td>188/250</td></tr>
+          <tr><td>SmolVLA v7</td><td>v6 data, name and colour instructions</td><td>fine-tuned from smolvla_base, 30k steps, frozen VLM</td><td>83/100 <span class="muted">(name 50/51, colour 33/49)</span></td></tr>
+          <tr><td>Diffusion Policy</td><td>120 manual episodes</td><td>four sub-policies, scripted grasp and release</td><td>0/5 per order <span class="muted">(local)</span></td></tr>
+          <tr><td>Diffusion Policy <span class="muted">horizon study</span></td><td>existing dataset, unchanged</td><td>60&nbsp;Hz control, best To/T/Ta = 2/48/24</td><td>6%</td></tr>
+          <tr><td>GR00T N1.5</td><td>v6 data, colour relabelling</td><td>action head only on a Colab T4, 2k steps</td><td>0/7 <span class="muted">(pre-fix)</span></td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+<section id="lessons" data-section="Lessons">
+  <div class="wrap">
+    <h2><a href="#lessons">What we learned</a></h2>
+    <ol class="lessons">
+      <li><strong>Align the recording distribution with the evaluation first.</strong> The verifier tells you; the loss does not.</li>
+      <li><strong>Close the loop often.</strong> Open-loop 100-step chunks cannot correct centimetre errors. Temporal ensembling helped at every stage.</li>
+      <li><strong>The policy copies the demonstration's habits.</strong> Pauses became stalls. Adding 149 episodes of a flawed design took v2 from 38% to 6%.</li>
+      <li><strong>Grasp tolerance is directional.</strong> A 0.6&nbsp;cm shift of the demonstrated grasp point took success from 80% to 100%.</li>
+      <li><strong>Evaluate with care.</strong> Rendering is nondeterministic, so we compare success rates with confidence intervals and use paired tests on identical scenes.</li>
+    </ol>
+  </div>
+</section>
+
+<section id="team" data-section="Team">
+  <div class="wrap">
+    <h2><a href="#team">Team</a></h2>
+    <div class="team">
+      <div><b>向子聰</b><i>Eric &middot; remww</i><span>ACT main line: state-machine fixes, v0&ndash;v6 datasets, act_v6, inference ablations, coverage verification</span></div>
+      <div><b>簡惟捷 <em>Poster</em></b><i>Jackson &middot; mumi5487</i><span>ACT reproduction, checkpoint averaging (avg003), corner re-recording, stress tests</span></div>
+      <div><b>李安之 <em>Presentation</em></b><i>ajcc3623</i><span>ACT v1&ndash;v3 and v2b, first-frame and grasp diagnosis, published v2b dataset and checkpoint</span></div>
+      <div><b>陳柏夆</b><i>daniel1688tw</i><span>SmolVLA pipeline (cuRobo data, v5, v7 on v6 data)</span></div>
+      <div><b>陳昱綾</b><i>yulinglingling</i><span>Diffusion Policy: 120 manual demonstrations, colour-specific Approach and shared Place policies</span></div>
+      <div><b>黃銘宇</b><i>freddy645645</i><span>GR00T N1.5 on a Colab T4: port, fine-tuning, closed-loop diagnostics, policy probe</span></div>
+      <div><b>葛岱岩 <em>Report</em></b><i>DerekKO226</i><span>Diffusion Policy horizon study for 60&nbsp;Hz control; paired re-evaluation of all ACT checkpoints</span></div>
+    </div>
+  </div>
+</section>
+
+<section id="resources" data-section="Resources">
+  <div class="wrap">
+    <h2><a href="#resources">Resources</a></h2>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>Checkpoint</th><th>Dataset</th><th>Model</th><th>Code</th></tr></thead>
+        <tbody>
+          <tr><td><strong>act_v6</strong></td><td><a href="https://huggingface.co/datasets/Eric-Hong/toyblocks-collection-act-v6">toyblocks-collection-act-v6</a></td><td><a href="https://huggingface.co/Eric-Hong/act-toyblocks-entry">act-toyblocks-entry</a></td><td><a href="https://github.com/DerekKO226/physical-ai26-course-project-group4/tree/ACT-Eric">ACT-Eric</a></td></tr>
+          <tr><td><strong>avg003</strong></td><td class="muted">not published</td><td><a href="https://huggingface.co/Mumi5487/toy-blocks-act-avg003">toy-blocks-act-avg003</a></td><td><a href="https://github.com/DerekKO226/physical-ai26-course-project-group4/tree/ACT-Jackson">ACT-Jackson</a></td></tr>
+          <tr><td><strong>m1360</strong></td><td class="muted">229 episodes, not published</td><td class="muted">&ndash;</td><td><a href="https://github.com/DerekKO226/physical-ai26-course-project-group4/tree/ACT-Jackson-m1360">ACT-Jackson-m1360</a></td></tr>
+          <tr><td>v2b</td><td><a href="https://huggingface.co/datasets/ashleeeeeyyyyy/toy-blocks-v2">toy-blocks-v2</a></td><td><a href="https://huggingface.co/ashleeeeeyyyyy/toy-act-v2b">toy-act-v2b</a></td><td><a href="https://github.com/DerekKO226/physical-ai26-course-project-group4/tree/toy-blocks-v2">toy-blocks-v2</a></td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p>The full technical report, with every table and statistical test, is <a href="https://github.com/DerekKO226/physical-ai26-course-project-group4/blob/main/report/entry_level_report.md">on GitHub</a>. How to record, verify, train and roll out with this framework is in the <a href="https://github.com/DerekKO226/physical-ai26-course-project-group4/blob/main/docs/getting_started.md">course docs</a>.</p>
+
+    <h3>References</h3>
+    <ol class="refs">
+      <li>T. Z. Zhao, V. Kumar, S. Levine, C. Finn. <em>Learning Fine-Grained Bimanual Manipulation with Low-Cost Hardware.</em> RSS 2023.</li>
+      <li>J. Gao et al. <em>A Taxonomy for Evaluating Generalist Robot Manipulation Policies (STAR-Gen).</em> IEEE RA-L 2026.</li>
+      <li>M. Laskey, J. Lee, R. Fox, A. Dragan, K. Goldberg. <em>DART: Noise Injection for Robust Imitation Learning.</em> CoRL 2017.</li>
+      <li>R. Cadene et al. <em>LeRobot: State-of-the-art Machine Learning for Real-World Robotics in PyTorch.</em> 2024.</li>
+    </ol>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>TAICA 2026 Physical AI, Group 4. Code under the MIT License.</span>
+    <span class="hint">Presenting? Press <kbd>&larr;</kbd> <kbd>&rarr;</kbd> to move between sections.</span>
+  </div>
+</footer>
+
+<nav class="dots" aria-label="Sections"></nav>
+
+<script src="assets/js/main.js"></script>
+</body>
+</html>

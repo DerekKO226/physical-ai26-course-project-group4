@@ -86,17 +86,14 @@ test:
 		tests/test_image_augmentation_and_object_property.py \
 		tests/test_episode_buffers.py
 
-# ---- Project website (mkdocs.yml, published by .github/workflows/pages.yml) --
-# Runs MkDocs in a throwaway uv environment; nothing is added to .venv.
-MKDOCS = uv run --no-project --with-requirements requirements-docs.txt mkdocs
+# ---- Project website (website/, published by .github/workflows/pages.yml) ----
+# Static page in site/, the same build as CI.
+site-build:
+	bash scripts/build_site.sh
 
-# Live preview at http://127.0.0.1:8000/physical-ai26-course-project-group4/
-site-serve: check-uv
-	$(MKDOCS) serve
-
-# Static site in site/, the same build as CI.
-site-build: check-uv
-	$(MKDOCS) build --strict
+# Preview at http://127.0.0.1:8000/ (rebuild after each edit).
+site-serve: site-build
+	python3 -m http.server 8000 --bind 127.0.0.1 --directory site
 
 # Interactive shell with .venv active (exit to leave).
 launch-gen:
