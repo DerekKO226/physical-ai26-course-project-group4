@@ -6,6 +6,16 @@
 
 **[英文報告摘要與完整方法](experiments/act/speed/README.md#report-summary)** · [泛化比較](experiments/act/speed/README.md#generalization) · [重現指令](experiments/act/speed/RUN.md) · [逐場數據](experiments/act/speed/episodes.csv) · [早期 ACT 紀錄](experiments/act/README.md)
 
+
+### ACT 訓練資料集
+
+| Hugging Face 資料集 | 示範數 | 幀數 | 訓練用途 |
+|---|---:|---:|---|
+| [原始示範](https://huggingface.co/datasets/Mumi5487/toy-blocks-act-200) | 200 | 455,000 | 從頭訓練 ACT 至 200k 步，用於 avg003 |
+| [含邊界補錄的完整資料集](https://huggingface.co/datasets/Mumi5487/toy-blocks-act-229) | 229 | 520,975 | 從 200k 步續訓 8k 步，用於 [m1360](https://huggingface.co/Mumi5487/toy-blocks-act-m1360) |
+
+兩份皆為 LeRobot v3.0、60 Hz，包含正面與腕部影像。**229 筆已包含原始 200 筆，請勿串接兩份資料。** 新增 29 筆針對綠色橋形積木的起始位置，左上 12 筆、右上 9 筆、加寬範圍 8 筆。1.36 倍目標取樣只在訓練時套用，資料保留原始時序。
+
 ### 如何加速
 
 從自行訓練的 v6 200k 存檔出發，用 200 筆原始示範與 29 筆邊界示範續訓 8,000 步。保持觀測時間不變，將第 k 個動作目標取自專家第 `t + floor(1.36 × k + 0.5)` 幀。平均 206k、207k、208k 三份權重，推論時每步觀測、預測 100 步，用 Temporal Ensembling（0.003）融合重疊預測，只執行當前一步。
